@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victor Osorio Jule</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --text: #e8e8e8;
+            --text-dim: #888888;
+            --accent: #00ff88;
+            --card-bg: #111111;
+            --border: #222222;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom cursor */
+        body {
+            cursor: none;
+        }
+
+        .cursor {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.2s ease;
+        }
+
+        .cursor-follower {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.15s ease;
+            mix-blend-mode: difference;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(0, 255, 136, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(136, 0, 255, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 800;
+            line-height: 0.9;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+
+        .hero-title span {
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--text-dim);
+            font-weight: 300;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+        }
+
+        .hero-tags {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+        }
+
+        .tag {
+            padding: 0.6rem 1.5rem;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-label,
+        .hero-title,
+        .hero-subtitle,
+        .hero-tags {
+            transform: translateY(20px);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, var(--bg) 0%, transparent 100%);
+        }
+
+        .nav-logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Section */
+        section {
+            min-height: 100vh;
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-number {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            margin-bottom: 4rem;
+        }
+
+        /* Music Section */
+        .albums {
+            display: grid;
+            gap: 0;
+        }
+
+        .album-item {
+            display: grid;
+            grid-template-columns: 80px 120px 1fr 200px;
+            gap: 2rem;
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--border);
+            align-items: start;
+            transition: all 0.3s ease;
+        }
+
+        .album-item:hover {
+            padding-left: 1rem;
+        }
+
+        .album-year {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .album-content h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .album-band {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .album-desc {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .album-awards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .award {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            color: var(--accent);
+            letter-spacing: 0.05em;
+        }
+
+        .album-role {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            text-align: right;
+        }
+
+        /* Work Grid */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .work-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .work-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(180deg, rgba(0, 255, 136, 0.05) 0%, transparent 100%);
+            transition: height 0.4s ease;
+        }
+
+        .work-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-8px);
+        }
+
+        .work-card:hover::before {
+            height: 100%;
+        }
+
+        .work-number {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+            letter-spacing: 0.2em;
+        }
+
+        .work-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .work-desc {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .work-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            font-size: 0.7rem;
+            padding: 0.3rem 0.8rem;
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            letter-spacing: 0.05em;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .skill-category h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-list li:hover {
+            color: var(--accent);
+            padding-left: 1rem;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .contact-item {
+            padding: 2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent);
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            letter-spacing: 0.2em;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .contact-value {
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            margin-top: 8rem;
+        }
+
+        .footer-text {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .album-item {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .album-role {
+                text-align: left;
+            }
+
+            .work-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                cursor: auto;
+            }
+
+            .cursor,
+            .cursor-follower {
+                display: none;
+            }
+        }
+
+        /* Demo Sections - refined, minimal and consistent */
+        .demo-toggle {
+            margin-top: 1rem;
+            padding: 0.6rem 1rem;
+            background: transparent;
+            border: 1px solid rgba(0,255,136,0.15);
+            color: var(--text-dim);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            letter-spacing: 0.05em;
+            border-radius: 6px;
+        }
+
+        .demo-toggle:hover {
+            background: rgba(0,255,136,0.06);
+            color: var(--accent);
+            border-color: rgba(0,255,136,0.28);
+        }
+
+        .demo-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+            margin-top: 0.8rem;
+        }
+
+        .demo-container.active {
+            max-height: 1000px;
+        }
+
+        .demo-content {
+            padding: 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            margin-top: 0.8rem;
+            border-radius: 6px;
+        }
+
+        .demo-note {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.03em;
+        }
+
+        .code-block {
+            background: #050505;
+            padding: 1rem;
+            border-left: 3px solid rgba(0,255,136,0.18);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            overflow-x: auto;
+            margin: 0.75rem 0;
+            color: var(--text-dim);
+            border-radius: 4px;
+        }
+
+        .demo-action {
+            display:inline-block;
+            padding:0.5rem 0.9rem;
+            border:1px solid rgba(0,255,136,0.24);
+            background:transparent;
+            color:var(--accent);
+            cursor:pointer;
+            font-family:'JetBrains Mono', monospace;
+            font-size:0.85rem;
+            border-radius:6px;
+        }
+        .demo-action:hover {
+            background: var(--accent);
+            color: var(--bg);
+            border-color: var(--accent);
+        }
+
+        .demo-output {
+            padding: 0.8rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            margin-top: 0.75rem;
+            min-height: 60px;
+            color: var(--text-dim);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            white-space: pre-wrap;
+        }
+
+        .stat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.8rem; }
+        .stat-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            padding: 0.8rem;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .stat-label { font-size: 0.75rem; color: var(--text-dim); margin-bottom: 0.4rem; }
+        .stat-value { font-size: 1.6rem; font-weight:700; color:var(--text); }
+
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">VOJ</div>
+        <ul class="nav-links">
+            <li><a href="#music">Music</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-label">Creative Technologist</div>
+            <h1 class="hero-title">
+                <span>VICTOR</span>
+                <span>OSORIO JULE</span>
+            </h1>
+            <p class="hero-subtitle">Award-winning musician, software architect, and strategic thinker</p>
+            <div class="hero-tags">
+                <span class="tag">Guitarist · Composer</span>
+                <span class="tag">Full-Stack Developer</span>
+                <span class="tag">Infrastructure Engineer</span>
+                <span class="tag">Business Strategist</span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Spotify Player -->
+    <div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; background: var(--card-bg); border: 1px solid var(--border); padding: 0; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+        <iframe style="border-radius: 8px;" src="https://open.spotify.com/embed/track/4v42m4Z2OFM5cFDM7M4n0d?utm_source=generator&autoplay=1" width="300" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+
+    <!-- Music Section -->
+    <section id="music">
+        <div class="section-number">01 / DISCOGRAPHY</div>
+        <h2 class="section-title">Musical Journey</h2>
+        
+        <!-- Hero Image -->
+        <div style="width: 100%; height: 400px; margin: 2rem 0 4rem 0; background: var(--card-bg); border: 1px solid var(--border); overflow: hidden; position: relative;">
+            <img src="images/concert-hero.jpg" alt="Astrolabe Live Performance" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.9;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 2rem; color: white;">
+                <h3 style="font-family: 'Syne', sans-serif; font-size: 2rem; margin: 0;">El Salvador</h3>
+            </div>
+        </div>
+        
+        <div class="albums">
+            <div class="album-item">
+                <div class="album-year">2021</div>
+                <div style="width: 120px; height: 120px; background: var(--card-bg); border: 1px solid var(--border); margin-right: 2rem;">
+                    <img src="images/death-cover.jpg" alt="Death: An Ode to Life Album Cover" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="album-content">
+                    <h3>Death: An Ode to Life</h3>
+                    <div class="album-band">Astrolabe ft. Marco Minnemann</div>
+                    <p class="album-desc">A progressive rock masterpiece exploring themes of mortality and transcendence following a personal experience during a terrorist attack. Featured Marco Minnemann on drums.</p>
+                    <div class="album-awards">
+                        <span class="award">ALBUM OF THE YEAR</span>
+                        <span class="award">ARTIST OF THE YEAR</span>
+                        <span class="award">BEST VOCALS</span>
+                        <span class="award">BEST KEYBOARDS</span>
+                        <span class="award">BEST METAL ALBUM</span>
+                        <span class="award">BEST ROCK ALBUM</span>
+                        <span class="award">BEST GUITARIST</span>
+                    </div>
+                    <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="https://open.spotify.com/album/0DYKuqgXWf2CY5uLe6wfIu?si=iNSuxZTdSJGClH1rsGIGpw" target="_blank" style="color: var(--accent); text-decoration: none; font-size: 0.85rem;">→ Listen on Spotify</a>
+                        <a href="https://theprogressiveaspect.net/blog/2021/01/15/astrolabe-death-an-ode-to-life/" target="_blank" style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem;">→ The Progressive Aspect Review</a>
+                        <a href="https://nacionprogresiva.wordpress.com/2020/09/18/resena-the-death-an-ode-to-life-de-astrolabe/" target="_blank" style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem;">→ Nación Progresiva Review</a>
+                    </div>
+                </div>
+                <div class="album-role">Guitar · Vocals<br>Keyboards<br>Composition</div>
+            </div>
+
+            <div class="album-item">
+                <div class="album-year">2018</div>
+                <div style="width: 120px; height: 120px; background: var(--card-bg); border: 1px solid var(--border); margin-right: 2rem;">
+                    <img src="images/fool-cover.jpg" alt="The Fool Album Cover" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="album-content">
+                    <h3>The Fool, The Hermit and The Hanged Man</h3>
+                    <div class="album-band">Astrolabe ft. Marco Minnemann</div>
+                    <p class="album-desc">International collaboration with renowned drummer Marco Minnemann. A conceptual EP inspired by tarot archetypes, blending progressive rock with psychedelic elements.</p>
+                    <div class="album-awards">
+                        <span class="award">INTERNATIONAL COLLABORATION</span>
+                    </div>
+                    <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="https://open.spotify.com/album/4hl0qupAdfHYbhuekCnohG?si=q7uo4JrqRxu_l7UJQWCZ6A" target="_blank" style="color: var(--accent); text-decoration: none; font-size: 0.85rem;">→ Listen on Spotify</a>
+                        <a href="https://technicalmusicreview.com/2018/11/18/astrolabe-the-hermit-the-fool-the-hanged-man/" target="_blank" style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem;">→ Technical Music Review</a>
+                    </div>
+                </div>
+                <div class="album-role">Guitar · Composition</div>
+            </div>
+
+            <div class="album-item">
+                <div class="album-year">2018</div>
+                <div style="width: 120px; height: 120px; background: var(--card-bg); border: 1px solid var(--border); margin-right: 2rem;">
+                    <img src="images/shock-cover.jpg" alt="Shock of the New Album Cover" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="album-content">
+                    <h3>Shock of the New</h3>
+                    <div class="album-band">Astrolabe</div>
+                    <p class="album-desc">Breakthrough progressive rock album that established Astrolabe as a leading force in Latin American rock. Six months of touring followed release.</p>
+                    <div class="album-awards">
+                        <span class="award">ALBUM OF THE YEAR</span>
+                        <span class="award">ROCK ALBUM OF THE YEAR</span>
+                        <span class="award">EL SALVADOR</span>
+                        <span class="award">SUBTERRANICA NOMINATION (COLOMBIA)</span>
+                    </div>
+                    <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="https://open.spotify.com/album/3854hA6AGwpXGZ9ZSUN47D?si=KqkEAajqTHGdcXexrYl7Hg" target="_blank" style="color: var(--accent); text-decoration: none; font-size: 0.85rem;">→ Listen on Spotify</a>
+                        <a href="https://progressiverockfanatics.wordpress.com/astrolabe-shock-of-the-new/" target="_blank" style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem;">→ Progressive Rock Fanatics Review</a>
+                        <a href="https://astrolabeofficial.bandcamp.com/music" target="_blank" style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem;">→ Bandcamp</a>
+                    </div>
+                </div>
+                <div class="album-role">Guitar · Vocals<br>Composition</div>
+            
+            <div class="contact-item">
+                <div class="contact-label">Bandcamp</div>
+                <div class="contact-value">
+                    <a href="https://astrolabeofficial.bandcamp.com/music" target="_blank" style="color: var(--text); text-decoration: none; transition: color 0.3s ease;">
+                        Astrolabe →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work">
+        <div class="section-number">02 / TECHNICAL WORK</div>
+        <h2 class="section-title">Development & Infrastructure</h2>
+        
+        <div class="work-grid">
+            <div class="work-card">
+                <div class="work-number">PROJECT 01</div>
+                <h3 class="work-title">Cloud Infrastructure Architecture</h3>
+                <p class="work-desc">Designed and deployed RPC services on Cloudflare infrastructure. Built RESTful APIs with SQLite/D1 database integration, DNS routing, and automated GitHub deployment pipelines.</p>
+                <div class="work-tech">
+                    <span class="tech-tag">Cloudflare Workers</span>
+                    <span class="tech-tag">TypeScript</span>
+                    <span class="tech-tag">SQLite/D1</span>
+                    <span class="tech-tag">REST APIs</span>
+                </div>
+            </div>
+
+            <!-- demo toggle & container: refined UI -->
+            <button class="demo-toggle" onclick="toggleDemo('demo1')">→ VIEW LIVE DEMO</button>
+            <div id="demo1" class="demo-container" aria-hidden="true">
+                <div class="demo-content">
+                    <div class="demo-note">Simulated — client-side only. Not connected to production.</div>
+                    <h4 style="color: var(--accent); margin-bottom: 0.6rem;">Cloudflare D1 — Edge API (simulated)</h4>
+                    <div class="code-block">// Worker (example): responds at /api/users
+export async function fetch(request, env) {
+  if (new URL(request.url).pathname === '/api/users') {
+    const rows = await env.DB.prepare("SELECT id, name FROM users LIMIT 10").all();
+    return new Response(JSON.stringify(rows.results), { headers: { 'Content-Type': 'application/json' } });
+  }
+  return new Response('Edge API', { status: 200 });
+}</div>
+
+                    <button class="demo-action" onclick="runCloudflareDemo()">RUN SIMULATION</button>
+                    <div id="cloudflare-output" class="demo-output" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <div class="work-card">                <div class="work-number">PROJECT 02</div>
+                <h3 class="work-title">Web Application Development</h3>
+                <p class="work-desc">Full-stack development of production websites using modern frameworks. CI/CD automation, domain management, and HTTPS configuration.</p>
+                <div class="work-tech">
+                    <span class="tech-tag">Rust</span>
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">Linux</span>
+                    <span class="tech-tag">CI/CD</span>
+                </div>
+            </div>
+
+            <button class="demo-toggle" onclick="toggleDemo('demo2')">→ VIEW LIVE DEMO</button>
+            <div id="demo2" class="demo-container" aria-hidden="true">
+                <div class="demo-content">
+                    <div class="demo-note">Simulated metrics — client-side only.</div>
+                    <h4 style="color: var(--accent); margin-bottom: 0.6rem;">Minimal Analytics Preview</h4>
+                    <div class="stat-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Users</div>
+                            <div class="stat-value" id="users-count">—</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Revenue</div>
+                            <div class="stat-value" id="revenue-count">—</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Growth</div>
+                            <div class="stat-value" id="growth-count">—</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:0.8rem;">
+                        <button class="demo-action" onclick="animateDashboard()">REFRESH DATA</button>
+                        <div id="dashboard-note" class="demo-note" style="margin-top:0.6rem;">Last updated: —</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-card">                <div class="work-number">PROJECT 03</div>
+                <h3 class="work-title">AI Integration & Development</h3>
+                <p class="work-desc">2+ years experience working with AI systems and language models. Proficient in prompt engineering, AI-assisted development, and integrating AI capabilities into workflows and applications.</p>
+                <div class="work-tech">
+                    <span class="tech-tag">AI Systems</span>
+                    <span class="tech-tag">LLMs</span>
+                    <span class="tech-tag">Prompt Engineering</span>
+                    <span class="tech-tag">Automation</span>
+                </div>
+            </div>
+
+            <button class="demo-toggle" onclick="toggleDemo('demo3')">→ VIEW LIVE DEMO</button>
+            <div id="demo3" class="demo-container" aria-hidden="true">
+                <div class="demo-content">
+                    <div class="demo-note">Local text transformations only (client-side).</div>
+                    <h4 style="color: var(--accent); margin-bottom: 0.6rem;">AI Text Transformer — simulated</h4>
+                    <textarea id="ai-input" placeholder="Enter text to transform..." style="width:100%; padding:1rem; background:var(--card-bg); border:1px solid var(--border); color:var(--text); min-height:80px; font-family:'JetBrains Mono', monospace;"></textarea>
+                    <div style="display:flex; gap:0.5rem; margin-top:0.6rem;">
+                        <button class="demo-action" onclick="transformText('formal')">FORMALIZE</button>
+                        <button class="demo-action" onclick="transformText('casual')">CASUALIZE</button>
+                        <button class="demo-action" onclick="transformText('summarize')">SUMMARIZE</button>
+                    </div>
+                    <div id="ai-output" class="demo-output" style="min-height:100px; margin-top:0.6rem;"></div>
+                </div>
+            </div>
+
+            <div class="work-card">                <div class="work-number">PROJECT 04</div>
+                <h3 class="work-title">Blockchain & Web3 Development</h3>
+                <p class="work-desc">Custom dApps, smart contracts, trading bots, and decentralized application interfaces. Experience with EVM-compatible chains and Solana ecosystem.</p>
+                <div class="work-tech">
+                    <span class="tech-tag">Solidity (EVM)</span>
+                    <span class="tech-tag">Rust (Solana)</span>
+                    <span class="tech-tag">Smart Contracts</span>
+                    <span class="tech-tag">dApp UI</span>
+                    <span class="tech-tag">Trading Bots</span>
+                </div>
+            </div>
+
+            <button class="demo-toggle" onclick="toggleDemo('demo4')">→ VIEW LIVE DEMO</button>
+            <div id="demo4" class="demo-container" aria-hidden="true">
+                <div class="demo-content">
+                    <div class="demo-note">Code snippet — for reference only.</div>
+                    <h4 style="color: var(--accent); margin-bottom: 0.6rem;">Token Launchpad Smart Contract (Solidity)</h4>
+                    <div class="code-block">// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract TokenLaunchpad {
+    struct Launch { address token; uint256 hardCap; uint256 raised; uint256 endTime; bool finalized; }
+    mapping(uint256 => Launch) public launches;
+    uint256 public launchCount;
+
+    function createLaunch(address _token, uint256 _hardCap, uint256 _duration) external returns (uint256) {
+        uint256 launchId = launchCount++;
+        launches[launchId] = Launch({ token: _token, hardCap: _hardCap, raised: 0, endTime: block.timestamp + _duration, finalized: false });
+        return launchId;
+    }
+
+    function contribute(uint256 _launchId) external payable {
+        Launch storage launch = launches[_launchId];
+        require(block.timestamp < launch.endTime, "Launch ended");
+        require(launch.raised + msg.value <= launch.hardCap, "Exceeds cap");
+        launch.raised += msg.value;
+    }
+}</div>
+                    <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 0.6rem;">Full implementations available on request.</p>
+                </div>
+            </div>
+
+            <div class="work-card">                <div class="work-number">PROJECT 05</div>
+                <h3 class="work-title">Business Operations & Management</h3>
+                <p class="work-desc">Independent management of short-term rental properties. Revenue optimization, multi-platform coordination, and customer service in three languages.</p>
+                <div class="work-tech">
+                    <span class="tech-tag">Revenue Management</span>
+                    <span class="tech-tag">Operations</span>
+                    <span class="tech-tag">Multilingual</span>
+                </div>
+            </div>
+
+            <button class="demo-toggle" onclick="toggleDemo('demo5')">→ VIEW LIVE DEMO</button>
+            <div id="demo5" class="demo-container" aria-hidden="true">
+                <div class="demo-content">
+                    <div class="demo-note">Simulated automation steps — client-side only.</div>
+                    <h4 style="color: var(--accent); margin-bottom: 0.6rem;">Airbnb Booking Automation — simulation</h4>
+                    <div style="padding:1rem; background: rgba(255,255,255,0.01); border-radius:6px;">
+                        <h5 style="margin:0 0 0.6rem 0; color:var(--text); font-weight:700;">Workflow</h5>
+                        <div id="automation-steps" style="min-height:80px;"></div>
+                        <div style="margin-top:0.6rem;">
+                            <button class="demo-action" onclick="runAutomation()">SIMULATE</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-card">        </div>
+
+        <div style="margin-top: 4rem; padding: 3rem; background: var(--card-bg); border: 1px solid var(--border);">
+            <h3 style="font-family: 'Syne', sans-serif; font-size: 1.8rem; margin-bottom: 1rem; color: var(--accent);">Code & Projects</h3>
+            <p style="color: var(--text-dim); margin-bottom: 1.5rem; line-height: 1.8;">
+                Explore my code samples, projects, and technical documentation on GitHub. 
+                Showcasing real-world implementations and development practices.
+            </p>
+            <a href="#" style="display: inline-block; padding: 1rem 2rem; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.05em; transition: all 0.3s ease;">
+                → VIEW GITHUB PROFILE (Coming Soon)
+            </a>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="section-number">03 / EDUCATION & DEVELOPMENT</div>
+        <h2 class="section-title">Academic Journey</h2>
+        
+        <div style="display: grid; gap: 2rem; margin-top: 3rem;">
+            <div style="padding: 2rem; background: var(--card-bg); border: 1px solid var(--border); border-left: 3px solid var(--accent);">
+                <h3 style="font-family: 'Syne', sans-serif; font-size: 1.4rem; margin-bottom: 0.5rem; color: var(--text);">OMNIS Gestion et Ressources Humaines</h3>
+                <p style="color: var(--text-dim); margin-bottom: 1rem; font-size: 0.9rem;">2023 – 2026 (expected) · Private School, Strasbourg, France</p>
+                <p style="color: var(--text-dim); line-height: 1.8; font-size: 0.95rem;">Management and human resources program. Currently completing final exams.</p>
+            </div>
+
+            <div style="padding: 2rem; background: var(--card-bg); border: 1px solid var(--border); border-left: 3px solid var(--accent);">
+                <h3 style="font-family: 'Syne', sans-serif; font-size: 1.4rem; margin-bottom: 0.5rem; color: var(--text);">Musicology Studies</h3>
+                <p style="color: var(--text-dim); margin-bottom: 1rem; font-size: 0.9rem;">2018 – 2020 · Université de Strasbourg</p>
+                <p style="color: var(--text-dim); line-height: 1.8; font-size: 0.95rem;">Two years of university-level musicology. Music theory, composition, and history.</p>
+            </div>
+
+            <div style="padding: 2rem; background: var(--card-bg); border: 1px solid var(--border); border-left: 3px solid var(--accent);">
+                <h3 style="font-family: 'Syne', sans-serif; font-size: 1.4rem; margin-bottom: 0.5rem; color: var(--text);">Baccalauréat, Mention Bien</h3>
+                <p style="color: var(--text-dim); margin-bottom: 1rem; font-size: 0.9rem;">2014 · Lycée Français de San Salvador, El Salvador</p>
+                <p style="color: var(--text-dim); line-height: 1.8; font-size: 0.95rem;">French international baccalaureate with honors.</p>
+            </div>
+
+            <div style="padding: 2rem; background: var(--card-bg); border: 1px solid var(--border); border-left: 3px solid var(--accent);">
+                <h3 style="font-family: 'Syne', sans-serif; font-size: 1.4rem; margin-bottom: 0.5rem; color: var(--text);">Self-Taught Technical Development</h3>
+                <p style="color: var(--text-dim); margin-bottom: 1rem; font-size: 0.9rem;">2021 – Present · Continuous Learning</p>
+                <p style="color: var(--text-dim); line-height: 1.8; font-size: 0.95rem; margin-bottom: 1.5rem;">Hands-on learning through real-world projects, documentation, and professional courses. Specialized in AI systems, cloud infrastructure, and full-stack development.</p>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <span style="font-size: 0.75rem; padding: 0.4rem 1rem; background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3); color: var(--accent); letter-spacing: 0.05em;">2+ YEARS AI/LLM EXPERIENCE</span>
+                    <span style="font-size: 0.75rem; padding: 0.4rem 1rem; background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3); color: var(--accent); letter-spacing: 0.05em;">ANTHROPIC SKILLJAR COURSES</span>
+                    <span style="font-size: 0.75rem; padding: 0.4rem 1rem; background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3); color: var(--accent); letter-spacing: 0.05em;">BLOCKCHAIN DEV (EVM + RUST)</span>
+                    <span style="font-size: 0.75rem; padding: 0.4rem 1rem; background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3); color: var(--accent); letter-spacing: 0.05em;">CLOUD INFRASTRUCTURE</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="section-number">04 / CAPABILITIES</div>
+        <h2 class="section-title">Skills & Expertise</h2>
+        
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>Music & Composition</h3>
+                <ul class="skill-list">
+                    <li>Guitar (Professional Level)</li>
+                    <li>Piano</li>
+                    <li>Vocals & Performance</li>
+                    <li>Music Composition</li>
+                    <li>Music Production</li>
+                    <li>Music Theory</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3>Development</h3>
+                <ul class="skill-list">
+                    <li>TypeScript / JavaScript</li>
+                    <li>Rust</li>
+                    <li>RESTful API Design</li>
+                    <li>Database Architecture</li>
+                    <li>Linux System Administration</li>
+                    <li>Git / GitHub</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3>Infrastructure & Cloud</h3>
+                <ul class="skill-list">
+                    <li>Cloudflare Ecosystem</li>
+                    <li>DNS Management</li>
+                    <li>CI/CD Pipelines</li>
+                    <li>Service Automation</li>
+                    <li>SQLite / D1</li>
+                    <li>HTTPS / SSL</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3>AI & Emerging Tech</h3>
+                <ul class="skill-list">
+                    <li>AI Systems (2+ years)</li>
+                    <li>Large Language Models</li>
+                    <li>Prompt Engineering</li>
+                    <li>AI-Assisted Development</li>
+                    <li>Workflow Automation</li>
+                    <li>Blockchain Integration</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3>Languages</h3>
+                <ul class="skill-list">
+                    <li>Spanish (Native)</li>
+                    <li>English (Native)</li>
+                    <li>French (Fluent)</li>
+                    <li>German (Basic, Learning)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-number">05 / GET IN TOUCH</div>
+        <h2 class="section-title">Let's Connect</h2>
+        
+        <p style="max-width: 600px; color: var(--text-dim); line-height: 1.8; margin-bottom: 3rem;">
+            Open to collaborations in music production, full-stack development (websites, APIs, servers, dApps, smart contracts), blockchain projects, or any creative technical work. 
+            Whether you need a musician, developer, or both—let's build something. Based in Strasbourg, France with a global perspective.
+        </p>
+
+        <!-- Contact Form -->
+        <div style="max-width: 600px; margin-bottom: 4rem;">
+            <h3 style="font-family: 'Syne', sans-serif; font-size: 1.5rem; margin-bottom: 2rem; color: var(--accent);">Send a Message</h3>
+            <form id="contactForm" style="display: grid; gap: 1.5rem;">
+                <div>
+                    <input type="text" name="name" placeholder="Your Name" required 
+                           style="width: 100%; padding: 1rem; background: var(--card-bg); border: 1px solid var(--border); color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; transition: border-color 0.3s ease;">
+                </div>
+                <div>
+                    <input type="email" name="email" placeholder="Your Email" required 
+                           style="width: 100%; padding: 1rem; background: var(--card-bg); border: 1px solid var(--border); color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; transition: border-color 0.3s ease;">
+                </div>
+                <div>
+                    <textarea name="message" placeholder="Your Message" rows="6" required 
+                              style="width: 100%; padding: 1rem; background: var(--card-bg); border: 1px solid var(--border); color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; resize: vertical; transition: border-color 0.3s ease;"></textarea>
+                </div>
+                <button type="submit" 
+                        style="padding: 1rem 2rem; background: transparent; border: 1px solid var(--accent); color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; cursor: pointer; transition: all 0.3s ease; letter-spacing: 0.05em;">
+                    SEND MESSAGE
+                </button>
+            </form>
+            <p style="margin-top: 1.5rem; color: var(--text-dim); font-size: 0.85rem;">
+                Or reach out via Instagram: 
+                <a href="https://instagram.com/vikbotik" target="_blank" style="color: var(--accent); text-decoration: none;">@vikbotik</a>
+            </p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-item">
+                <div class="contact-label">Location</div>
+                <div class="contact-value">Strasbourg, France</div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-label">Email</div>
+                <div class="contact-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="dcaab5bfa8b3aeb3afb3aeb5b3b6a9b0b99cacaeb3a8b3b2f2b1b9">[email&#160;protected]</a></div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-label">Phone</div>
+                <div class="contact-value">+33 6 85 72 96 82</div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-label">Instagram</div>
+                <div class="contact-value">
+                    <a href="https://instagram.com/vikbotik" target="_blank" style="color: var(--text); text-decoration: none; transition: color 0.3s ease;">
+                        @vikbotik →
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-label">Airbnb Host</div>
+                <div class="contact-value">
+                    <a href="https://www.airbnb.com/rooms/1523128396452586382" target="_blank" style="color: var(--text); text-decoration: none; transition: color 0.3s ease;">
+                        Strasbourg Rental →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">© 2026 Victor Osorio Jule — Designed & Built with Precision</p>
+    </footer>
+
+    <script>
+        // Custom cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                cursorFollower.style.left = e.clientX - 16 + 'px';
+                cursorFollower.style.top = e.clientY - 16 + 'px';
+            }, 50);
+        });
+
+        // Expand cursor on hover
+        const interactives = document.querySelectorAll('a, button, .tag, .work-card, .contact-item');
+        interactives.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(2)';
+                cursorFollower.style.transform = 'scale(1.5)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursorFollower.style.transform = 'scale(1)';
+            });
+        });
+
+        // Smooth reveal on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.album-item, .work-card, .skill-category').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const formData = new FormData(contactForm);
+                const name = formData.get('name');
+                const email = formData.get('email');
+                const message = formData.get('message');
+                
+                // Create mailto link
+                const subject = encodeURIComponent(`Message from ${name}`);
+                const body = encodeURIComponent(`From: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+                window.location.href = `mailto:<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1b6d72786f7469746874697274716e777e5b6b69746f747535767e">[email&#160;protected]</a>?subject=${subject}&body=${body}`;
+                
+                // Reset form
+                contactForm.reset();
+                alert('Opening your email client...');
+            });
+        }
+
+        // Input focus effects
+        document.querySelectorAll('input, textarea').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.borderColor = 'var(--accent)';
+            });
+            input.addEventListener('blur', function() {
+                this.style.borderColor = 'var(--border)';
+            });
+        });
+
+        // Button hover effect  
+        document.querySelectorAll('button[type="submit"]').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.background = 'var(--accent)';
+                this.style.color = 'var(--bg)';
+            });
+            btn.addEventListener('mouseleave', function() {
+                this.style.background = 'transparent';
+                this.style.color = 'var(--accent)';
+            });
+        });
+
+        // Demo Toggle Function
+        function toggleDemo(demoId) {
+            const demo = document.getElementById(demoId);
+            const isActive = demo.classList.toggle('active');
+            // accessibility
+            demo.setAttribute('aria-hidden', (!isActive).toString());
+            // collapse others optionally (keeps page tidy)
+        }
+
+        /* --------------------------
+           PROJECT 01: Cloudflare D1 Demo
+           (Client-side simulation only)
+           -------------------------- */
+        function runCloudflareDemo() {
+            const output = document.getElementById('cloudflare-output');
+            output.textContent = 'Simulated request: GET /api/users — edge: CDG — latency ~12ms';
+            
+            // small simulated delay
+            setTimeout(() => {
+                const mockData = {
+                    meta: { edge: "CDG (Paris)", latency_ms: 12, source: "simulated" },
+                    results: [
+                        { id: 1, name: "Alice" },
+                        { id: 2, name: "Bob" },
+                        { id: 3, name: "Charlie" }
+                    ]
+                };
+                output.textContent = JSON.stringify(mockData, null, 2);
+            }, 600);
+        }
+
+        /* --------------------------
+           PROJECT 02: Dashboard Demo
+           (Simple, credible client-side simulation)
+           -------------------------- */
+        function animateDashboard() {
+            const usersEl = document.getElementById('users-count');
+            const revenueEl = document.getElementById('revenue-count');
+            const growthEl = document.getElementById('growth-count');
+            const note = document.getElementById('dashboard-note');
+
+            // target realistic values
+            const target = { users: 1247, revenue: 45670, growth: 23.8 };
+
+            const start = { users: Math.max(0, target.users - 300), revenue: Math.max(0, target.revenue - 12000), growth: Math.max(0, target.growth - 8) };
+
+            let steps = 30;
+            let i = 0;
+            const nf = new Intl.NumberFormat();
+
+            note.textContent = 'Updating...';
+
+            const timer = setInterval(() => {
+                i++;
+                const t = i / steps;
+                const usersVal = Math.round(start.users + (target.users - start.users) * t);
+                const revenueVal = Math.round(start.revenue + (target.revenue - start.revenue) * t);
+                const growthVal = +(start.growth + (target.growth - start.growth) * t).toFixed(1);
+
+                usersEl.textContent = nf.format(usersVal);
+                revenueEl.textContent = '$' + nf.format(revenueVal);
+                growthEl.textContent = growthVal + '%';
+
+                if (i >= steps) {
+                    clearInterval(timer);
+                    const now = new Date();
+                    note.textContent = 'Last updated: ' + now.toLocaleString();
+                }
+            }, 40);
+        }
+
+        /* --------------------------
+           PROJECT 03: AI Text Transformer
+           (Local, simple heuristics—clear about simulation)
+           -------------------------- */
+        function sentenceCase(s) {
+            return s.trim().replace(/\s+/g,' ').replace(/(^\w)|(\.\s+\w)/g, function(c){ return c.toUpperCase(); });
+        }
+
+        function makeFormal(s) {
+            // naive formalization: sentence case + remove slang
+            let res = sentenceCase(s);
+            res = res.replace(/\bi'm\b/ig, "I am")
+                     .replace(/\bcan't\b/ig, "cannot")
+                     .replace(/\bwon't\b/ig, "will not")
+                     .replace(/\byou're\b/ig, "you are");
+            return res;
+        }
+
+        function makeCasual(s) {
+            // naive casual: contract, add shorter sentences
+            let res = s.trim();
+            res = res.replace(/\bI am\b/g, "I'm")
+                     .replace(/\bdo not\b/g, "don't")
+                     .replace(/\bdoes not\b/g, "doesn't");
+            return res;
+        }
+
+        function summarizeText(s) {
+            // naive summary: first sentence or first 12 words
+            const sentences = s.match(/[^\.!\?]+[\.!\?]*/g);
+            if (sentences && sentences.length) {
+                return sentences[0].trim() + (sentences[0].length < s.length ? ' …' : '');
+            }
+            return s.split(/\s+/).slice(0,12).join(' ') + (s.split(/\s+/).length > 12 ? ' …' : '');
+        }
+
+        function transformText(mode) {
+            const input = document.getElementById('ai-input').value;
+            const output = document.getElementById('ai-output');
+            
+            if (!input.trim()) {
+                output.textContent = 'Enter text to transform.';
+                return;
+            }
+
+            output.textContent = 'Processing…';
+
+            setTimeout(() => {
+                let result = '';
+                switch(mode) {
+                    case 'formal':
+                        result = makeFormal(input);
+                        break;
+                    case 'casual':
+                        result = makeCasual(input);
+                        break;
+                    case 'summarize':
+                        result = summarizeText(input);
+                        break;
+                    default:
+                        result = input;
+                }
+                output.textContent = result;
+            }, 400); // small simulated delay
+        }
+
+        /* --------------------------
+           PROJECT 05: Automation Demo
+           (Simulated steps with timestamps)
+           -------------------------- */
+        function runAutomation() {
+            const container = document.getElementById('automation-steps');
+            container.innerHTML = '';
+            const steps = [
+                'New booking detected',
+                'Guest information validated',
+                'Welcome email queued',
+                'Smart lock code generated',
+                'Calendar synced across platforms',
+                'Cleaning scheduled',
+                'Revenue tracking updated'
+            ];
+
+            steps.forEach((step, idx) => {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    const ts = new Date(Date.now() + idx * 400).toLocaleTimeString();
+                    el.style.cssText = 'padding:0.45rem; margin:0.25rem 0; background: rgba(0,255,136,0.04); border-left:2px solid rgba(0,255,136,0.14); color:var(--text-dim); font-size:0.9rem; border-radius:4px;';
+                    el.textContent = `[${ts}] ${step}`;
+                    container.appendChild(el);
+                }, idx * 350);
+            });
+        }
+    </script>
+</body>
+</html>
